@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ultastate — the roofing CRM built around the house</title>
+<meta name="description" content="Ultastate is a roofing CRM built around the property: every lead, job, estimate and photo filed under the house, on a 3D map, with roof-permit leads from public records in all 50 states.">
+<meta property="og:title" content="Ultastate — the roofing CRM built around the house">
+<meta property="og:description" content="Every lead, job, estimate and photo filed under the house it belongs to, with roof-permit leads from public records in all 50 states.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#060d1c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #060d1c; --navy: #0b1f3f; --panel: #0d1b35; --panel2: #0f2040; --line: #1d3359;
+    --text: #e8eef8; --mute: #93a4bf; --sky: #4aa3f0; --blue: #1273c9; --blue-hover: #1a84e0;
+    --good: #4ade80; --warn: #f0b429; --bad: #ef6b6b;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--sky); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a[aria-disabled="true"] { color: var(--mute); cursor: default; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* header */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(6,13,28,.86); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(29,51,89,.6); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; letter-spacing: 2.5px; font-size: 15px; }
+  .brand:hover { text-decoration: none; }
+  .roof { width: 26px; height: 14px; background: var(--sky); clip-path: polygon(50% 0, 100% 100%, 82% 100%, 50% 38%, 18% 100%, 0 100%); }
+  nav { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 600; }
+  nav a.plain { color: var(--mute); }
+  nav a.plain:hover { color: var(--text); text-decoration: none; }
+
+  /* buttons */
+  .btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; padding: 11px 20px; font-weight: 600; font-size: 15px; border: 1px solid var(--line); color: var(--text); background: var(--panel2); transition: background .15s, border-color .15s; }
+  .btn:hover { text-decoration: none; border-color: var(--sky); }
+  .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn.primary:hover { background: var(--blue-hover); border-color: var(--blue-hover); }
+  .btn.small { padding: 7px 14px; font-size: 14px; }
+  .btn[aria-disabled="true"] { background: transparent; border-color: var(--line); color: var(--mute); cursor: default; }
+  .btn[aria-disabled="true"]:hover { border-color: var(--line); }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background:
+      radial-gradient(900px 480px at 78% 18%, rgba(18,115,201,.28), transparent 65%),
+      radial-gradient(700px 420px at 5% 90%, rgba(74,163,240,.10), transparent 70%); pointer-events: none; }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; padding-top: 88px; padding-bottom: 96px; }
+  .eyebrow { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--sky); margin-bottom: 18px; }
+  h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.08; margin: 0 0 20px; letter-spacing: -.5px; }
+  h1 em { font-style: normal; color: var(--sky); }
+  .lede { font-size: 18px; color: #c4d1e6; margin: 0 0 32px; max-width: 540px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .note { font-size: 13px; color: var(--mute); margin-top: 14px; }
+
+  /* the illustrated "Roofs to call" card */
+  .mock { background: linear-gradient(180deg, rgba(15,32,64,.92), rgba(10,23,48,.92)); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(74,163,240,.06); overflow: hidden; }
+  .mock-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .mock-top b { letter-spacing: .3px; }
+  .chip { font-size: 11px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--mute); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; }
+  .row { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center; padding: 13px 18px; border-bottom: 1px solid rgba(29,51,89,.55); font-size: 14px; }
+  .row:last-child { border-bottom: 0; }
+  .row small { display: block; color: var(--mute); font-size: 12px; }
+  .age { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+  .age.old { color: var(--bad); background: rgba(239,107,107,.12); border: 1px solid rgba(239,107,107,.35); }
+  .age.mid { color: var(--warn); background: rgba(240,180,41,.10); border: 1px solid rgba(240,180,41,.35); }
+  .lead { font-size: 12px; font-weight: 600; color: #fff; background: var(--blue); border-radius: 7px; padding: 4px 10px; white-space: nowrap; }
+  .lead.done { background: transparent; color: var(--mute); border: 1px solid var(--line); }
+
+  /* sections */
+  section { padding: 88px 0; }
+  section.alt { background: linear-gradient(180deg, #081429, #060d1c); border-top: 1px solid rgba(29,51,89,.5); border-bottom: 1px solid rgba(29,51,89,.5); }
+  h2 { font-size: clamp(26px, 3.2vw, 36px); line-height: 1.15; margin: 0 0 14px; letter-spacing: -.3px; }
+  .sub { color: var(--mute); font-size: 17px; margin: 0 0 44px; max-width: 680px; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: step; }
+  .step { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 26px 24px 24px; }
+  .step::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(74,163,240,.14); color: var(--sky); font-weight: 700; margin-bottom: 16px; }
+  .step h3, .card h3 { margin: 0 0 8px; font-size: 18px; }
+  .step p, .card p { margin: 0; color: var(--mute); font-size: 15px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; transition: border-color .15s, transform .15s; }
+  .card:hover { border-color: #2d4f86; transform: translateY(-2px); }
+  @media (prefers-reduced-motion: reduce) { .card:hover { transform: none; } }
+  .icon { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: rgba(74,163,240,.12); margin-bottom: 16px; }
+  .icon svg { width: 22px; height: 22px; stroke: var(--sky); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  .closing { text-align: center; }
+  .closing .sub { margin-left: auto; margin-right: auto; }
+  .closing .cta { justify-content: center; }
+
+  footer { border-top: 1px solid rgba(29,51,89,.6); padding: 28px 0; color: var(--mute); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 44px; padding-top: 56px; padding-bottom: 64px; }
+    .steps, .grid { grid-template-columns: 1fr 1fr; }
+    nav a.plain { display: none; }
+  }
+  @media (max-width: 600px) {
+    .steps, .grid { grid-template-columns: 1fr; }
+    section { padding: 64px 0; }
+    .row { grid-template-columns: 1fr auto; }
+    .row .lead { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Ultastate home"><span class="roof" aria-hidden="true"></span>ULTASTATE</a>
+    <nav aria-label="Main">
+      <a class="plain" href="#permits">Roof-permit leads</a>
+      <a class="plain" href="#features">What it does</a>
+      <a class="btn small primary" data-signin href="#">Sign in</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Ultastate LLC</span>
+        <h1>The roofing CRM built around <em>the house</em>.</h1>
+        <p class="lede">Every lead, inspection, estimate, photo and invoice is filed under the property it belongs to, and the properties live on a 3D map. Click a house and its whole sales process opens, from first knock to paid and closed.</p>
+        <div class="cta">
+          <a class="btn primary" data-signin href="#">Sign in to the CRM</a>
+          <a class="btn" href="#features">See what it does</a>
+        </div>
+        <p class="note" data-signin-note hidden>The CRM's online sign-in opens soon.</p>
+      </div>
+
+      <div class="mock" role="img" aria-label="Illustration of the Roofs to call list: houses with their roof age and an Add as lead button">
+        <div class="mock-top"><b>Roofs to call</b><span class="chip">Sample</span></div>
+        <div class="row"><div>1420 Oak Ridge Dr<small>Roof permit 2001 · final inspection</small></div><span class="age old">25.4 yrs</span><span class="lead">Add as lead</span></div>
+        <div class="row"><div>88 Lantern Hill Ln<small>Roof permit 2003 · issued</small></div><span class="age old">23.1 yrs</span><span class="lead">Add as lead</span></div>
+        <div class="row"><div>305 Cedar Point Ct<small>Roof permit 2004 · final inspection</small></div><span class="age old">22.7 yrs</span><span class="lead done">Open</span></div>
+        <div class="row"><div>7 Willow Bend Way<small>Roof permit 2010 · issued</small></div><span class="age mid">16.2 yrs</span><span class="lead">Add as lead</span></div>
+        <div class="row"><div>2290 Prairie View Rd<small>Roof permit 2011 · final inspection</small></div><span class="age mid">15.0 yrs</span><span class="lead">Add as lead</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="permits" class="alt">
+    <div class="wrap">
+      <span class="eyebrow">Roof-permit leads</span>
+      <h2>Find the roofs that are due, in all 50 states.</h2>
+      <p class="sub">Re-roof permits from city and county public records, plus a national feed covering all 50 states and DC. Solar-only work, rooftop equipment and new buildings are left out, so what remains are real roof replacements.</p>
+      <div class="steps">
+        <div class="step"><h3>Public permit records</h3><p>Free feeds from cities and counties such as Austin, Dallas, San Antonio, Chicago, Los Angeles, Seattle, Orlando and New York, refreshed every day.</p></div>
+        <div class="step"><h3>Roof age for every house</h3><p>One row per house with its newest roof permit. Age is counted from the final inspection where the city publishes one, so the oldest roofs come first.</p></div>
+        <div class="step"><h3>One click to a lead</h3><p>The house, the owner of record and a new lead, with the reason it was chosen written into its history. Nothing is guessed: missing phone numbers stay missing.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <span class="eyebrow">What it does</span>
+      <h2>From the first knock to paid and closed.</h2>
+      <p class="sub">One place for the office and the field, with every record filed under the house it belongs to.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></svg></div>
+          <h3>3D property map</h3>
+          <p>From the globe down to a street-level satellite view of every property, with houses coloured by sales step.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><path d="m16 17 2 2 4-4"/></svg></div>
+          <h3>Ten-step sales process</h3>
+          <p>A sales log for each property with checklists that tick themselves, follow-ups, going-cold flags, win rate and lost reasons.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/></svg></div>
+          <h3>Field work</h3>
+          <p>Field mode for reps, door-knock canvassing, territories, a crew schedule and an English and Spanish crew view.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></div>
+          <h3>Photos and inspections</h3>
+          <p>GPS- and time-stamped photos with markup and reports. AI reviews a walk-around or drone video and writes a damage report.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 20 3"/><path d="M6 17l2 2M9 14l2 2M12 11l2 2M15 8l2 2"/></svg></div>
+          <h3>Measuring</h3>
+          <p>Instant roof measurement from satellite data and a 3D model of the house with a full exterior takeoff.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/><path d="M10 13h6M10 17h4"/></svg></div>
+          <h3>Selling and paperwork</h3>
+          <p>Price-book estimates, proposals signed on screen, material orders, invoices, insurance claims and a customer portal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt closing">
+    <div class="wrap">
+      <h2>Built for roofing teams.</h2>
+      <p class="sub">Accounts for reps, managers and admins, two-factor sign-in, spending limits on paid services, a recycle bin and an audit log.</p>
+      <div class="cta"><a class="btn primary" data-signin href="#">Sign in to the CRM</a></div>
+      <p class="note" data-signin-note hidden>The CRM's online sign-in opens soon.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Ultastate LLC</span>
+    <a data-signin href="#">Sign in</a>
+  </div>
+</footer>
+
+<script>
+  // The CRM's web address. Paste it between the quotes once the CRM is running online
+  // (for example https://crm.yourcompany.com). While it is empty, the sign-in buttons say "opens soon".
+  const CRM_ADDRESS = "";
+
+  const ok = /^https:\/\/[^\s"'<>]+$/.test(CRM_ADDRESS);
+  for (const a of document.querySelectorAll("[data-signin]")) {
+    if (ok) { a.href = CRM_ADDRESS; a.rel = "noopener"; }
+    else {
+      a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.setAttribute("role", "link");
+      if (a.textContent.trim() === "Sign in") a.textContent = "Sign-in opens soon";
+    }
+  }
+  if (!ok) for (const n of document.querySelectorAll("[data-signin-note]")) n.hidden = false;
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
